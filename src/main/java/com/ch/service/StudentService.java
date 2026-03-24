@@ -5,4 +5,6 @@ import com.ch.dto.StudentDto;
 
 public interface StudentService {
     CommonDto<StudentDto> createStudents(StudentDto studentDto);
+
+    CommonDto<StudentDto> getAllStudents();
 }

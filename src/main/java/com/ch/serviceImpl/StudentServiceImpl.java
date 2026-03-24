@@ -1,5 +1,6 @@
 package com.ch.serviceImpl;
 
+import com.ch.config.ModelMapperConfig;
 import com.ch.dto.CommonDto;
 import com.ch.dto.StudentDto;
 import com.ch.entity.StudentEntity;
@@ -10,6 +11,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class StudentServiceImpl implements StudentService {
 
@@ -17,6 +20,9 @@ public class StudentServiceImpl implements StudentService {
 
     @Autowired
     StudentRepository studentRepository;
+
+    @Autowired
+    ModelMapperConfig mapperConfig;
 
     @Override
     public CommonDto<StudentDto> createStudents(StudentDto studentDto) {
@@ -39,6 +45,24 @@ public class StudentServiceImpl implements StudentService {
         } catch (Exception e) {
             commonDto.setMessage(e.getMessage());
             logger.error("While saving data there is error in StudentServiceImpl createStudents() method");
+        }
+        return commonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> getAllStudents() {
+        logger.info("Enter into StudentServiceImpl getAllStudents() method");
+        CommonDto<StudentDto> commonDto = new CommonDto<>();
+        try {
+            List<StudentDto> studentDtoList = studentRepository.findAll().stream().
+                    map(studentEntity -> mapperConfig.modelMapper().map(studentEntity, StudentDto.class))
+                    .toList();
+            commonDto.setMessage("Successfully get the data");
+            commonDto.setDataList(studentDtoList);
+            logger.info("Exit into StudentServiceImpl getAllStudents() method");
+        } catch (Exception e) {
+            commonDto.setMessage(e.getMessage());
+            logger.error("While saving data there is error in StudentServiceImpl getAllStudents() method");
         }
         return commonDto;
     }
