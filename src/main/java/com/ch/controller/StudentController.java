@@ -26,4 +26,10 @@ public class StudentController {
         CommonDto<StudentDto> commonDto = studentService.getAllStudents();
         return new ResponseEntity<>(commonDto, HttpStatus.OK);
     }
+
+    @PutMapping("/students{id}")
+    public ResponseEntity<CommonDto<StudentDto>> updateStudents(@PathVariable Long id, @RequestBody StudentDto studentDto){
+        CommonDto<StudentDto> commonDto = studentService.updateStudents(id, studentDto);
+        return new ResponseEntity<>(commonDto, HttpStatus.OK);
+    }
 }

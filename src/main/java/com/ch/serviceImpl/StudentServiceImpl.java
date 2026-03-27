@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -63,6 +64,36 @@ public class StudentServiceImpl implements StudentService {
         } catch (Exception e) {
             commonDto.setMessage(e.getMessage());
             logger.error("While saving data there is error in StudentServiceImpl getAllStudents() method");
+        }
+        return commonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> updateStudents(Long id, StudentDto studentDto) {
+        logger.info("Enter into StudentServiceImpl updateStudents() method");
+
+        CommonDto<StudentDto> commonDto = new CommonDto<>();
+        try {
+            Optional<StudentEntity> studentEntity = studentRepository.findById(id);
+            studentEntity.ifPresentOrElse(
+                    studentEntity1 -> {
+                        studentEntity1.setName(studentDto.getName());
+                        studentEntity1.setAge(studentDto.getAge());
+                        studentEntity1.setNumber(studentDto.getNumber());
+                        studentEntity1.setGender(studentDto.getGender());
+                        studentEntity1.setEmail(studentDto.getEmail());
+                        studentEntity1.setAddress(studentDto.getAddress());
+
+                        studentRepository.save(studentEntity1);
+                        commonDto.setMessage("Successfully saved!");
+                        logger.info("Exit into StudentServiceImpl updateStudents() method");
+                    }, () -> {
+                        commonDto.setMessage("there is no data for update");
+                    }
+            );
+        } catch (Exception e) {
+            commonDto.setMessage(e.getMessage());
+            logger.error("While saving data there is error in StudentServiceImpl updateStudents() method");
         }
         return commonDto;
     }

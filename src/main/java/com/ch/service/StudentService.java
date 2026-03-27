@@ -7,4 +7,6 @@ public interface StudentService {
     CommonDto<StudentDto> createStudents(StudentDto studentDto);
 
     CommonDto<StudentDto> getAllStudents();
+
+    CommonDto<StudentDto> updateStudents(Long id, StudentDto studentDto);
 }
