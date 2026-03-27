@@ -97,4 +97,19 @@ public class StudentServiceImpl implements StudentService {
         }
         return commonDto;
     }
+
+    @Override
+    public CommonDto<StudentDto> deleteStudents(Long id) {
+        logger.info("Enter into StudentServiceImpl deleteStudents() method");
+
+        CommonDto<StudentDto> commonDto = new CommonDto<>();
+        try {
+            studentRepository.deleteById(id);
+            commonDto.setMessage("Successfully deleted");
+        } catch (Exception e) {
+            commonDto.setMessage(e.getMessage());
+            logger.error("While saving data there is error in StudentServiceImpl deleteStudents() method");
+        }
+        return commonDto;
+    }
 }
